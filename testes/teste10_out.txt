@@ -1,0 +1,10 @@
+TOTAL_PALAVRAS 4
+TOTAL_DESCONHECIDAS 2
+2 1 cas 3
+as 1
+cai 1
+cais 1
+4 1 czsaa 3
+casa 2
+casaca 2
+casada 2

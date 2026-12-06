@@ -1,0 +1,6 @@
+TOTAL_PALAVRAS 1
+TOTAL_DESCONHECIDAS 1
+1 1 xaa 3
+a 2
+aba 2
+ac 2

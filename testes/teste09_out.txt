@@ -1,0 +1,18 @@
+TOTAL_PALAVRAS 9
+TOTAL_DESCONHECIDAS 4
+1 1 xzq 3
+azo 2
+xi 2
+xá 2
+1 5 xzq 3
+azo 2
+xi 2
+xá 2
+1 14 xzq 3
+azo 2
+xi 2
+xá 2
+2 17 xzq 3
+azo 2
+xi 2
+xá 2

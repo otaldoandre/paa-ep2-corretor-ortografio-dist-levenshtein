@@ -1,0 +1,10 @@
+TOTAL_PALAVRAS 7
+TOTAL_DESCONHECIDAS 2
+1 1 voce 3
+coce 1
+doce 1
+roce 1
+1 19 coracao 3
+corada 2
+coradas 2
+corado 2

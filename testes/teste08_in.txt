@@ -1,0 +1,2 @@
+guarda-chuva	d'água	123palavra456	(sol), [lua]!
+palavra	com	tab	e   espaços.

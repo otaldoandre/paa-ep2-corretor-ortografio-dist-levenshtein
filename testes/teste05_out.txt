@@ -1,0 +1,6 @@
+TOTAL_PALAVRAS 10
+TOTAL_DESCONHECIDAS 1
+4 23 errox 3
+erro 1
+erros 1
+errou 1

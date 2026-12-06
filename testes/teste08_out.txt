@@ -1,0 +1,6 @@
+TOTAL_PALAVRAS 12
+TOTAL_DESCONHECIDAS 1
+2 13 tab 3
+taba 1
+tal 1
+a 2
