@@ -187,6 +187,12 @@ Como qualquer sequencia valida termina em um desses tres casos e os subproblemas
     - extrairPalavras (percorrer o texto): [Inserir analise]
     - consulta ao dicionario: [Inserir analise]
     - sugerirCorrecoes (selecionar e ordenar sugestoes):
+       Sejam $m = |A|$ e $n = |B|$ os comprimentos das duas strings recebidas.
+         - Alocação da matriz de dimensões $(m + 1) \times (n + 1)$: $\Theta((m + 1)(n + 1))$.
+         - Inicialização dos casos básicos: $m + 1$ atribuições na primeira coluna ($\Theta(m + 1)$) e $n + 1$ atribuições na primeira linha ($\Theta(n + 1)$).
+         - Preenchimento das células internas: dois laços aninhados executando $m \cdot n$ iterações, onde cada iteração realiza comparações de caracteres, três somas e o mínimo de três valores em tempo constante $\Theta(1)$, totalizando $\Theta(m \cdot n)$.
+         - Somando todas as etapas, a complexidade de tempo da função de distância é $\Theta((m + 1)(n + 1))$. Mantém-se a forma $(m + 1)(n + 1)$ em vez de apenas $m \cdot n$ para refletir corretamente os casos em que $m = 0$ ou $n = 0$, nos quais a tabela ainda é criada e inicializada.
+         - Na composição de `sugerirCorrecoes`, avaliam-se as entradas do dicionário (com cache por palavra em minúsculas nas chamadas repetidas) e ordenam-se as candidatas por distância e ordem lexicográfica para retornar até $k$ sugestões.
     - Complexidade total: [Inserir analise]
 
 5.2 Complexidade de espaco
@@ -197,7 +203,8 @@ Como qualquer sequencia valida termina em um desses tres casos e os subproblemas
       numero constante Theta(1) de variaveis escalares auxiliares (m, n, i, j,
       custo, remocao, insercao, substituicao). Assim, a complexidade de
       espaco da funcao e Theta((m + 1)(n + 1)).
-    - Dicionario e estruturas auxiliares: [Inserir analise]
+    - Dicionario e estruturas auxiliares:
+       O dicionário carregado em memória ocupa $\Theta(D \cdot \bar{L})$ (onde $D$ é o número de entradas distintas e $\bar{L}$ é o comprimento médio das palavras). Em sugerirCorrecoes, a lista temporária de candidatas/tuplas (distancia, palavra) e a fatia/estrutura das $k$ melhores sugestões ocupam $O(D)$ no pior caso (ou $O(k)$ se mantida por heap/seleção limitada, com $k$ constante no EP2, logo $\Theta(1)$ extra assintótico além das candidatas).
     - Cache/reuso de sugestoes (se houver): [Inserir analise]
     - Complexidade total: [Inserir analise]
 
