@@ -4,9 +4,9 @@ Corretor Ortografico Baseado em Distancia de Levenshtein
 ================================================================================
 
 Integrantes:
-- [Nome Completo 1] - [RA 1]
+- André Alves Paula da Costa - 834681
 - Rick Robert Tomaz Rezende - 831595
-- [Nome Completo 3] - [RA 3]
+- Vinicius Souza Rodrigues - 833212
 
 Video: [Link do video]
 
