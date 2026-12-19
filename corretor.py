@@ -101,11 +101,36 @@ def sugerirCorrecoes(palavra, dicionario, k=3):
     candidatas.sort()
     return [(termo, dist) for dist, termo in candidatas[:k]]
 
-if __name__ == "__main__":
+def main():
     args = sys.argv[1:]
-    dicionario_in = open(args[0], encoding="utf-8")
-    entrada_in = open(args[1], encoding="utf-8")
-    file_out_name = args[2]
-    valid_words = carregarDicionario(args[0])
-    texto = entrada_in.read()
+    if len(args) != 3:
+        print("Uso: python corretor.py br-utf8.txt entrada.txt saida.txt", file=sys.stderr)
+        sys.exit(1)
+
+    caminho_dic, caminho_entrada, file_out_name = args
+
+    valid_words = carregarDicionario(caminho_dic)
+    with open(caminho_entrada, encoding="utf-8") as entrada_in:
+        texto = entrada_in.read()
+
     palavras = extrairPalavras(texto)
+    cache_sugestoes = {}
+    desconhecidas = []
+
+    for linha, coluna, palavra_orig in palavras:
+        palavra_min = palavra_orig.lower()
+        if palavra_min not in valid_words:
+            if palavra_min not in cache_sugestoes:
+                cache_sugestoes[palavra_min] = sugerirCorrecoes(palavra_min, valid_words, k=3)
+            desconhecidas.append((linha, coluna, palavra_orig, cache_sugestoes[palavra_min]))
+
+    with open(file_out_name, "w", encoding="utf-8", newline="\n") as file_out:
+        file_out.write(f"TOTAL_PALAVRAS {len(palavras)}\n")
+        file_out.write(f"TOTAL_DESCONHECIDAS {len(desconhecidas)}\n")
+        for linha, coluna, palavra_orig, sugestoes in desconhecidas:
+            file_out.write(f"{linha} {coluna} {palavra_orig} {len(sugestoes)}\n")
+            for candidata, dist in sugestoes:
+                file_out.write(f"{candidata} {dist}\n")
+                
+if __name__ == "__main__":
+    main()
