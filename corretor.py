@@ -50,7 +50,6 @@ def extrairPalavras(texto):
             coluna+= 1
     if palavra:
         palavras.append((linha, primeiro_char_col, palavra))
-    print(palavras)
     return palavras
     
 def distanciaLevenshtein(a: str, b: str) -> int:
