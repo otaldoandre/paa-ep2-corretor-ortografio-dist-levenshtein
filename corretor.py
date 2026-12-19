@@ -23,6 +23,35 @@ def carregarDicionario(caminho):
                 valid_words.add(palavra)
     return valid_words
 
+def extrairPalavras(texto):
+    palavras = []
+    if len(texto) == 0:
+        return palavras
+    texto = texto.replace("\r\n", "\n")
+    coluna = 1
+    primeiro_char_col = 1
+    linha = 1
+
+    palavra = ""
+    for caractere in texto:
+       #print(caractere)
+        if caractere.isalpha():
+            if not palavra:
+                primeiro_char_col = coluna
+            palavra += caractere
+        else:
+            if palavra:
+                palavras.append((linha, primeiro_char_col, palavra))
+                palavra = ""
+        if caractere == "\n":
+            linha += 1
+            coluna = 1
+        else:
+            coluna+= 1
+    if palavra:
+        palavras.append((linha, primeiro_char_col, palavra))
+    print(palavras)
+    return palavras
 
 
 
@@ -34,4 +63,4 @@ if __name__ == "__main__":
     file_out_name = args[2]
     valid_words = carregarDicionario(args[0])
     texto = entrada_in.read()
-    #palavras = extrairPalavras(texto)
+    palavras = extrairPalavras(texto)
