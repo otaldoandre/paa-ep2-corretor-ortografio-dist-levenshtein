@@ -13,7 +13,7 @@ Video: [Link do video]
 --------------------------------------------------------------------------------
 1. REQUISITOS E INSTALACAO
 --------------------------------------------------------------------------------
-[Descrever a versao do Python exigida, sistema operacional/IDE de teste e se ha bibliotecas externas ou nao]
+É necessário a versão de Python 3.15.2 para rodar a aplicação. Não é necessário instalar bibliotecas adicionais.
 
 --------------------------------------------------------------------------------
 2. EXECUCAO
