@@ -149,10 +149,12 @@ Pseudocodigo:
     no codigo.)
 
 4.4 Justificativa da correcao e exemplo
-    [Justificar a correcao da recorrencia e ilustrar com um exemplo preenchido passo a passo]
-
-4.5 Otimizacoes / reutilizacao de resultados (se houver)
-    [Explicar cache de sugestoes ou outras otimizacoes e seus efeitos]
+    A recorrencia da distancia de Levenshtein e correta por subestrutura otima e inducao sobre (i + j).
+Considere uma sequencia otima de edicoes que transforma A[1..i] em B[1..j] com custo minimo D[i, j]:
+- Se a ultima operacao for remocao de A[i], o prefixo A[1..i-1] precisa virar B[1..j], logo o custo minimo desse ramo e D[i - 1, j] + 1.
+- Se a ultima operacao for insercao de B[j], o prefixo A[1..i] precisa virar B[1..j-1], logo o custo minimo desse ramo e D[i, j - 1] + 1.
+- Se a ultima operacao for alinhamento do ultimo par (A[i], B[j]), o custo adicional e c(i, j) = 0 se A[i] = B[j] (manutencao) ou c(i, j) = 1 se A[i] != B[j] (substituicao), exigindo custo D[i - 1, j - 1] + c(i, j).
+Como qualquer sequencia valida termina em um desses tres casos e os subproblemas sao independentes (o custo de editar prefixos nao depende de escolhas posteriores), tomar o minimo entre as tres alternativas garante D[i, j]. A base D[i, 0] = i e D[0, j] = j e exata porque transformar uma string em vazia exige apenas delecoes e o inverso exige apenas insercoes.
 
 --------------------------------------------------------------------------------
 5. ANALISE DE COMPLEXIDADE
@@ -177,7 +179,7 @@ Pseudocodigo:
     - carregarDicionario: [Inserir analise]
     - extrairPalavras (percorrer o texto): [Inserir analise]
     - consulta ao dicionario: [Inserir analise]
-    - sugerirCorrecoes (selecionar e ordenar sugestoes): [Inserir analise]
+    - sugerirCorrecoes (selecionar e ordenar sugestoes):
     - Complexidade total: [Inserir analise]
 
 5.2 Complexidade de espaco
@@ -201,35 +203,53 @@ Todos os testes utilizam exclusivamente o dicionario original br-utf8.txt
 fornecido junto ao enunciado, sem alteracoes.
 
 6.1 Como executar os testes
-    [Inserir comando para executar um teste individual]
-    [Inserir comando para comparar com a saida esperada no Windows/PowerShell]
-    [Inserir comando em lote para executar todos os testes]
+- Teste individual (CMD):
+python corretor.py br-utf8.txt testes\teste01_in.txt testes\teste01_out_gerado.txt
+- Comparar com saida esperada (Windows/PowerShell):
+fc.exe /W testes\teste01_out.txt testes\teste01_out_gerado.txt
+Compare-Object (Get-Content testes\teste01_out.txt) (Get-Content testes\teste01_out_gerado.txt)
+- Execucao em lote (CMD):
+for /L %i in (1,1,14) do (set "N=0%i" & call set "N=%%N:~-2%%" & call python corretor.py br-utf8.txt "testes\teste%%N%%_in.txt" "testes\teste%%N%%_out_gerado.txt" & call fc.exe /W "testes\teste%%N%%_out.txt" "testes\teste%%N%%_out_gerado.txt")
 
-    Checklist de verificacao em cada saida:
-    [ ] Totais (TOTAL_PALAVRAS e TOTAL_DESCONHECIDAS)
-    [ ] Posicoes das palavras (linha e coluna)
-    [ ] Distancias de Levenshtein calculadas
-    [ ] Ordem das sugestoes (distancia crescente e desempate lexicografico)
-    [ ] Ausencia de candidatas repetidas em cada bloco
+Checklist de verificacao em cada saida:
+[ ] Totais (TOTAL_PALAVRAS e TOTAL_DESCONHECIDAS)
+[ ] Posicoes das palavras (linha e coluna)
+[ ] Distancias de Levenshtein calculadas
+[ ] Ordem das sugestoes (distancia crescente e desempate lexicografico)
+[ ] Ausencia de candidatas repetidas em cada bloco
 
 6.2 Descricao do que cada caso de teste verifica
-    - Teste 01 (teste01_in.txt / teste01_out.txt) - Exemplo do enunciado: [Descrever]
-    - Teste 02 (teste02_in.txt / teste02_out.txt) - Texto vazio: [Descrever]
-    - Teste 03 (teste03_in.txt / teste03_out.txt) - Texto sem letras: [Descrever]
-    - Teste 04 (teste04_in.txt / teste04_out.txt) - Texto inteiramente reconhecido: [Descrever]
-    - Teste 05 (teste05_in.txt / teste05_out.txt) - Varios paragrafos e linhas vazias: [Descrever]
-    - Teste 06 (teste06_in.txt / teste06_out.txt) - Maiusculas e minusculas: [Descrever]
-    - Teste 07 (teste07_in.txt / teste07_out.txt) - Palavras acentuadas: [Descrever]
-    - Teste 08 (teste08_in.txt / teste08_out.txt) - Pontuacao junto as palavras: [Descrever]
-    - Teste 09 (teste09_in.txt / teste09_out.txt) - Numeros, hifens e apostrofos como separadores: [Descrever]
-    - Teste 10 (teste10_in.txt / teste10_out.txt) - Espacos e tabulacoes: [Descrever]
-    - Teste 11 (teste11_in.txt / teste11_out.txt) - Palavra desconhecida repetida (mesma linha e linhas diferentes): [Descrever]
-    - Teste 12 (teste12_in.txt / teste12_out.txt) - Insercao, remocao e substituicao: [Descrever]
-    - Teste 13 (teste13_in.txt / teste13_out.txt) - Combinacao de operacoes: [Descrever]
-    - Teste 14 (teste14_in.txt / teste14_out.txt) - Empates entre mais de tres candidatas: [Descrever]
+
+    - Teste 01 (teste01_in.txt / teste01_out.txt) - Exemplo do enunciado: abertura da Cancao do Exilio com CRLF e erros de insercao, omissao e substituicao, alem de palavra capitalizada ausente do dicionario.
+    
+    - Teste 02 (teste02_in.txt / teste02_out.txt) - Texto vazio: arquivo com 0 bytes deve gerar TOTAL_PALAVRAS 0 e TOTAL_DESCONHECIDAS 0 sem erro.
+    
+    - Teste 03 (teste03_in.txt / teste03_out.txt) - Texto sem letras: digitos, simbolos e espacos/tabs nao geram palavras (0 e 0).
+    
+    - Teste 04 (teste04_in.txt / teste04_out.txt) - Texto inteiramente reconhecido: todas as palavras existem no dicionario (TOTAL_DESCONHECIDAS 0).
+    
+    - Teste 05 (teste05_in.txt / teste05_out.txt) - Varios paragrafos e linhas vazias: numeracao de linhas preserva linhas em branco na contagem.
+    
+    - Teste 06 (teste06_in.txt / teste06_out.txt) - Maiusculas e minusculas: consulta em lower() sem alterar palavra_original no relatorio.
+    
+    - Teste 07 (teste07_in.txt / teste07_out.txt) - Palavras acentuadas: preserva cedilha e acentos (NFC), distinguindo formas com e sem acento.
+    
+    - Teste 08 (teste08_in.txt / teste08_out.txt) - Pontuacao junto as palavras: virgulas, pontos, parenteses e aspas nao entram na palavra nem alteram a coluna inicial.
+    
+    - Teste 09 (teste09_in.txt / teste09_out.txt) - Numeros, hifens e apostrofos como separadores: divide tokens compostos (ex.: hifen/apostrofo/numeros) e ajusta colunas.
+    
+    - Teste 10 (teste10_in.txt / teste10_out.txt) - Espacos e tabulacoes: cada espaco ou tab conta 1 caractere na coluna.
+    
+    - Teste 11 (teste11_in.txt / teste11_out.txt) - Palavra desconhecida repetida (mesma linha e linhas diferentes): todas as ocorrencias aparecem no relatorio com suas respectivas posicoes.
+    
+    - Teste 12 (teste12_in.txt / teste12_out.txt) - Insercao, remocao e substituicao: valida casos isolados de cada operacao de edicao com custo 1.
+    
+    - Teste 13 (teste13_in.txt / teste13_out.txt) - Combinacao de operacoes: palavras exigindo multiplas edicoes simultaneas.
+    
+    - Teste 14 (teste14_in.txt / teste14_out.txt) - Empates entre mais de tres candidatas: verifica corte em k=3 e ordenacao lexicografica padrao do Python nos empates.
 
 --------------------------------------------------------------------------------
 7. USO DE FERRAMENTAS DE IA
 --------------------------------------------------------------------------------
-- Ferramentas usadas: [Listar ou informar que nao houve uso]
-- Como foram aplicadas (codigo, testes, README, slides, etc.): [Descrever]
+Foi usada para apoio na escrita dos tópicos 4.4 e 6 do README - GEMINI
+'Apoio na revisão e cobertura dos casos de teste: verificação das saídas esperadas elaboradas e na conferencia de que os cenários de entrada cobriam todos os casos exigidos 
