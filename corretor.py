@@ -53,8 +53,16 @@ def extrairPalavras(texto):
     print(palavras)
     return palavras
 
+def sugerirCorrecoes(palavra, dicionario, k=3):
+    alvo = palavra.lower()
+    candidatas = []
 
+    for termo in dicionario:
+        dist = distanciaLevenshtein(alvo, termo)
+        candidatas.append((dist, termo))
 
+    candidatas.sort()
+    return [(termo, dist) for dist, termo in candidatas[:k]]
 
 if __name__ == "__main__":
     args = sys.argv[1:]
