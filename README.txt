@@ -18,20 +18,27 @@ Video: [Link do video]
 --------------------------------------------------------------------------------
 2. EXECUCAO
 --------------------------------------------------------------------------------
-[Explicar o comando de execucao padrao e a ordem dos argumentos]
+Para executar a aplicação é necessário informar o dicionário em UTF-8
+('br-utf8.txt'), o texto de entrada ('entrada.txt') e o arquivo de
+relatório de saída ('saida.txt'), nessa ordem:
 
-    python corretor.py br-utf8.txt entrada.txt saida.txt
+python corretor.py br-utf8.txt entrada.txt saida.txt
 
-[Explicar o formato esperado dos arquivos de entrada e saida]
+Todos os arquivos são lidos e gravados em UTF-8. Por fim, o arquivo 'br-utf8.txt'
+deve ser mantido sem alterações no seu conteúdo original.
 
 --------------------------------------------------------------------------------
 3. ESTRUTURA DOS ARQUIVOS
 --------------------------------------------------------------------------------
-- corretor.py  -> [Descrever o arquivo principal e suas funcoes]
-- README.txt   -> este arquivo.
-- br-utf8.txt  -> [Descrever o dicionario fornecido]
-- testes/      -> [Descrever os arquivos de entrada e saida esperada]
-- entrada.txt, saida.txt -> [Descrever os arquivos de exemplo]
+   corretor.py   -> arquivo principal: lê o dicionário e o texto, contém
+                    as funções carregarDicionario, extrairPalavrase sugerirCorrecoes, 
+                    e grava o relatório de saída.
+   distanciaLevenshteinpy.py -> contém a função distanciaLevenshtein.
+   README.txt    -> este arquivo.
+   br-utf8.txt   -> dicionário fornecido em UTF-8 (original, sem edição).
+   testes/       -> casos de teste: testeXX_in.txt (entrada) e
+                    testeXX_out.txt (saída esperada).
+   entrada.txt, saida.txt -> exemplo de entrada e saída gerados pelo programa.
 
 --------------------------------------------------------------------------------
 4. SOLUCAO POR PROGRAMACAO DINAMICA
