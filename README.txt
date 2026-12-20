@@ -166,7 +166,14 @@ Como qualquer sequencia valida termina em um desses tres casos e os subproblemas
 --------------------------------------------------------------------------------
 5. ANALISE DE COMPLEXIDADE
 --------------------------------------------------------------------------------
-[Definir as variaveis utilizadas: tamanho do texto, numero de palavras distintas do dicionario, comprimentos das palavras, ocorrencias desconhecidas, etc.]
+Variaveis:
+  T = numero de caracteres do texto; P = numero de palavras do texto (P <= T)
+  D = numero de palavras distintas do dicionario
+  L = comprimento medio das palavras do dicionario
+  m, n = comprimentos das duas strings de distanciaLevenshtein (A e B)
+  U = palavras desconhecidas distintas (em minusculas)
+  R = ocorrencias desconhecidas no texto (U <= R <= P)
+  k = 3 sugestoes por palavra desconhecida (constante)
 
 5.1 Complexidade de tempo
     - distanciaLevenshtein:
@@ -183,17 +190,43 @@ Como qualquer sequencia valida termina em um desses tres casos e os subproblemas
         Theta((m + 1)(n + 1)). Mantem-se a forma (m + 1)(n + 1) em vez de
         apenas m * n para refletir corretamente os casos em que m = 0 ou
         n = 0, nos quais a tabela ainda e criada e inicializada.
-    - carregarDicionario: [Inserir analise]
-    - extrairPalavras (percorrer o texto): [Inserir analise]
-    - consulta ao dicionario: [Inserir analise]
+    - carregarDicionario:
+        * A leitura do arquivo de dicionario percorre todas as palavras,
+          armazenando-as em um conjunto (set) para consultas O(1). A complexidade
+          de tempo e Theta(D * L) para ler e armazenar todas as palavras. O que
+          equivale a Theta(D) se considerarmos L constante.
+          Justificativa: cada palavra e lida, convertida e inserida no set em
+          tempo proporcional ao seu comprimento, e isso se repete D vezes.
+    - extrairPalavras (percorrer o texto):
+        * Considerando T a quantidade de caracteres do texto, a funcao percorre
+          cada caractere uma vez, realizando verificacoes de alfabeto e
+          acumulando palavras. A complexidade de tempo e Theta(T).
+          Justificativa: cada caractere e visitado uma unica vez com trabalho
+          constante, entao o custo e linear no tamanho do texto.
+    - consulta ao dicionario:
+        * Cada uma das P palavras do texto e convertida para minusculas e
+          buscada no set, o que custa O(tamanho da palavra) em media. Somando
+          todas as palavras, o total e O(T).
+          Justificativa: o set evita percorrer o dicionario; o custo e so o de
+          calcular o hash da palavra, e as palavras juntas tem no maximo T
+          caracteres.
     - sugerirCorrecoes (selecionar e ordenar sugestoes):
-       Sejam $m = |A|$ e $n = |B|$ os comprimentos das duas strings recebidas.
-         - Alocação da matriz de dimensões $(m + 1) \times (n + 1)$: $\Theta((m + 1)(n + 1))$.
-         - Inicialização dos casos básicos: $m + 1$ atribuições na primeira coluna ($\Theta(m + 1)$) e $n + 1$ atribuições na primeira linha ($\Theta(n + 1)$).
-         - Preenchimento das células internas: dois laços aninhados executando $m \cdot n$ iterações, onde cada iteração realiza comparações de caracteres, três somas e o mínimo de três valores em tempo constante $\Theta(1)$, totalizando $\Theta(m \cdot n)$.
-         - Somando todas as etapas, a complexidade de tempo da função de distância é $\Theta((m + 1)(n + 1))$. Mantém-se a forma $(m + 1)(n + 1)$ em vez de apenas $m \cdot n$ para refletir corretamente os casos em que $m = 0$ ou $n = 0$, nos quais a tabela ainda é criada e inicializada.
-         - Na composição de `sugerirCorrecoes`, avaliam-se as entradas do dicionário (com cache por palavra em minúsculas nas chamadas repetidas) e ordenam-se as candidatas por distância e ordem lexicográfica para retornar até $k$ sugestões.
-    - Complexidade total: [Inserir analise]
+        * Seja m = |A| o tamanho da palavra desconhecida. A funcao chama
+          distanciaLevenshtein uma vez para cada uma das D palavras do
+          dicionario. Somando, as D chamadas custam
+          Theta(sum (m + 1)(n_i + 1)) = Theta((m + 1) * D * (L + 1)).
+        * As D candidatas sao ordenadas por (distancia, palavra): O(D * log(D))
+          comparacoes, e cada comparacao em empate custa O(L), ou seja,
+          O(D * L * log(D)).
+        * Cache: a funcao so roda para palavras desconhecidas distintas (U
+          vezes), e nao para cada ocorrencia (R vezes). Uma palavra repetida
+          reaproveita o resultado.
+        * Tomando m proximo de L, uma chamada custa O(D * L * (L + log(D))).
+    - Complexidade total:
+        Carregar dicionario + extrair palavras + consultar + sugerir:
+        O(D*L) + O(T) + O(T) + O(U * D * L * (L + log(D))).
+        Considerando L e k constantes: O(D + T + U * D * log(D)).
+        No pior caso U <= T, ou seja, O(T * D * log(D)).
 
 5.2 Complexidade de espaco
     - Tabela de Programacao Dinamica:
@@ -204,9 +237,20 @@ Como qualquer sequencia valida termina em um desses tres casos e os subproblemas
       custo, remocao, insercao, substituicao). Assim, a complexidade de
       espaco da funcao e Theta((m + 1)(n + 1)).
     - Dicionario e estruturas auxiliares:
-       O dicionário carregado em memória ocupa $\Theta(D \cdot \bar{L})$ (onde $D$ é o número de entradas distintas e $\bar{L}$ é o comprimento médio das palavras). Em sugerirCorrecoes, a lista temporária de candidatas/tuplas (distancia, palavra) e a fatia/estrutura das $k$ melhores sugestões ocupam $O(D)$ no pior caso (ou $O(k)$ se mantida por heap/seleção limitada, com $k$ constante no EP2, logo $\Theta(1)$ extra assintótico além das candidatas).
-    - Cache/reuso de sugestoes (se houver): [Inserir analise]
-    - Complexidade total: [Inserir analise]
+        * O dicionario em memoria ocupa Theta(D * L), pois guarda D palavras de
+          comprimento medio L.
+        * O texto e a lista de palavras ocupam O(T), pois as palavras juntas
+          tem no maximo T caracteres.
+        * Em sugerirCorrecoes, a lista temporaria de candidatas (distancia,
+          palavra) tem D entradas, ou seja, O(D). Ela so guarda referencias as
+          palavras do dicionario, entao ja esta incluida em O(D * L).
+    - Cache/reuso de sugestoes:
+        * O cache guarda uma entrada por palavra desconhecida distinta, cada
+          uma com k = 3 sugestoes: O(U * k * L). Ele troca esse espaco extra
+          por tempo, evitando recalcular R - U vezes.
+    - Complexidade total:
+        O(D*L + T + U*k*L + L^2) (o termo L^2 e a tabela da DP).
+        Considerando L e k constantes: O(D + T).
 
 --------------------------------------------------------------------------------
 6. TESTES (COMO EXECUTAR E O QUE CADA CASO VERIFICA)
