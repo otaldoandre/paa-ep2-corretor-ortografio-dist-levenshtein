@@ -309,5 +309,16 @@ Checklist de verificacao em cada saida:
 --------------------------------------------------------------------------------
 7. USO DE FERRAMENTAS DE IA
 --------------------------------------------------------------------------------
-Foi usada para apoio na escrita dos tópicos 4.4 e 6 do README - GEMINI
-'Apoio na revisão e cobertura dos casos de teste: verificação das saídas esperadas elaboradas e na conferencia de que os cenários de entrada cobriam todos os casos exigidos 
+Foram utilizadas ferramentas de IA como apoio nas seguintes atividades:
+
+Apoio na escrita dos tópicos 4.4 e 6 do README - GEMINI: auxílio na revisão e formalização do conteúdo relacionado à corretude do algoritmo e aos casos de teste.
+
+Conferência das entradas e saídas - GEMINI: verificação da consistência entre os arquivos de entrada e as saídas esperadas.
+
+Formalização dos testes - GEMINI: auxílio na organização e formalização dos casos de teste elaborados, verificando se os cenários contemplavam os casos exigidos.
+
+Conferência da análise de complexidade - CLAUDE: comparação dos limites de tempo e espaço apresentados com o código implementado.
+
+Redação da análise de complexidade - CLAUDE: apoio na definição das variáveis e análise do cache de sugestões e das complexidades totais. O conteúdo foi revisado e adaptado.
+
+Elaboração da apresentação – CHATGPT: auxílio na adaptação da apresentação utilizada no EP1 para o EP2 (análise de complexidade + uso de IA).
