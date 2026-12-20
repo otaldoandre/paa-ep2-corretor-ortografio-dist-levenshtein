@@ -8,7 +8,7 @@ Integrantes:
 - Rick Robert Tomaz Rezende - 831595
 - Vinicius Souza Rodrigues - 833212
 
-Video: [Link do video]
+Video: https://youtu.be/24bzwkgmBRM
 
 --------------------------------------------------------------------------------
 1. REQUISITOS E INSTALACAO
@@ -218,6 +218,19 @@ Considere uma sequencia otima de edicoes que transforma A[1..i] em B[1..j] com c
 - Se a ultima operacao for insercao de B[j], o prefixo A[1..i] precisa virar B[1..j-1], logo o custo minimo desse ramo e D[i, j - 1] + 1.
 - Se a ultima operacao for alinhamento do ultimo par (A[i], B[j]), o custo adicional e c(i, j) = 0 se A[i] = B[j] (manutencao) ou c(i, j) = 1 se A[i] != B[j] (substituicao), exigindo custo D[i - 1, j - 1] + c(i, j).
 Como qualquer sequencia valida termina em um desses tres casos e os subproblemas sao independentes (o custo de editar prefixos nao depende de escolhas posteriores), tomar o minimo entre as tres alternativas garante D[i, j]. A base D[i, 0] = i e D[0, j] = j e exata porque transformar uma string em vazia exige apenas delecoes e o inverso exige apenas insercoes.
+
+    Exemplo: A = "kit" (m = 3) e B = "sit" (n = 3).
+
+              e   s   i   t
+        e     0   1   2   3
+        k     1   1   2   3
+        i     2   2   1   2
+        t     3   3   2   1
+
+    Ex.: D[2,2] (transformar "ki" em "si") =
+         min(D[1,2] + 1, D[2,1] + 1, D[1,1] + c(2,2)) = min(3, 3, 1 + 0) = 1.
+    Resultado: D[3,3] = min(D[2,3] + 1, D[3,2] + 1, D[2,2] + 0) = 1, que
+    corresponde a substituir "k" por "s". (e = sequencia vazia)
 
 --------------------------------------------------------------------------------
 5. ANALISE DE COMPLEXIDADE

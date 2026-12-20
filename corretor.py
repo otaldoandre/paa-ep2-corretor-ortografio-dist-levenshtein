@@ -7,7 +7,7 @@ Integrantes:
     - Vinicius Souza Rodrigues - 833212
 
 
-Link do vídeo: x
+Link do vídeo: https://youtu.be/24bzwkgmBRM
 
 """
 import sys
