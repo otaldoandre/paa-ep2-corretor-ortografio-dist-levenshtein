@@ -47,10 +47,55 @@ deve ser mantido sem alterações no seu conteúdo original.
 Pseudocodigo:
 
     carregarDicionario(caminho)
-        [Inserir pseudocodigo]
+        palavras <- conjunto vazio
+
+        para cada linha do arquivo caminho faca
+            palavra <- minusculas(remover espacos das extremidades de linha)
+            se palavra nao e vazia e palavra tem apenas letras entao
+                inserir palavra em palavras
+            fim-se
+        fim-para
+
+        retornar palavras
 
     extrairPalavras(texto)
-        [Inserir pseudocodigo]
+        resultado <- lista vazia
+        se texto e vazio entao
+            retornar resultado
+        fim-se
+
+        trocar "\r\n" por "\n" em texto
+        linha <- 1
+        coluna <- 1
+        colunaInicio <- 1
+        palavra <- ""
+
+        para cada caractere c de texto faca
+            se c e letra entao
+                se palavra e vazia entao
+                    colunaInicio <- coluna
+                fim-se
+                palavra <- palavra + c
+            senao
+                se palavra nao e vazia entao
+                    adicionar (linha, colunaInicio, palavra) a resultado
+                    palavra <- ""
+                fim-se
+            fim-se
+
+            se c = "\n" entao
+                linha <- linha + 1
+                coluna <- 1
+            senao
+                coluna <- coluna + 1
+            fim-se
+        fim-para
+
+        se palavra nao e vazia entao
+            adicionar (linha, colunaInicio, palavra) a resultado
+        fim-se
+
+        retornar resultado
 
     distanciaLevenshtein(a, b)
         m <- comprimento(a)
@@ -84,7 +129,18 @@ Pseudocodigo:
         retornar D[m][n]
 
     sugerirCorrecoes(palavra, dicionario, k)
-        [Inserir pseudocodigo]
+        alvo <- minusculas(palavra)
+        candidatas <- lista vazia
+
+        para cada termo em dicionario faca
+            dist <- distanciaLevenshtein(alvo, termo)
+            adicionar (dist, termo) a candidatas
+        fim-para
+
+        ordenar candidatas por distancia crescente e, em caso de empate,
+            pela ordem lexicografica de termo
+
+        retornar os k primeiros pares (termo, dist) de candidatas
 
 4.1 Definicao dos subproblemas e significado das celulas
     Sejam A = a_1 a_2 ... a_m e B = b_1 b_2 ... b_n duas sequencias de
@@ -269,12 +325,6 @@ Compare-Object (Get-Content testes\teste01_out.txt) (Get-Content testes\teste01_
 - Execucao em lote (CMD):
 for /L %i in (1,1,14) do (set "N=0%i" & call set "N=%%N:~-2%%" & call python corretor.py br-utf8.txt "testes\teste%%N%%_in.txt" "testes\teste%%N%%_out_gerado.txt" & call fc.exe /W "testes\teste%%N%%_out.txt" "testes\teste%%N%%_out_gerado.txt")
 
-Checklist de verificacao em cada saida:
-[ ] Totais (TOTAL_PALAVRAS e TOTAL_DESCONHECIDAS)
-[ ] Posicoes das palavras (linha e coluna)
-[ ] Distancias de Levenshtein calculadas
-[ ] Ordem das sugestoes (distancia crescente e desempate lexicografico)
-[ ] Ausencia de candidatas repetidas em cada bloco
 
 6.2 Descricao do que cada caso de teste verifica
 
